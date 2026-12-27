@@ -33,12 +33,15 @@ items:
   - TinyLife.World.Household.Members
   - TinyLife.World.Household.Money
   - TinyLife.World.Household.Name
+  - TinyLife.World.Household.OnBillsPaid
   - TinyLife.World.Household.OnGetExportedHouseholds
   - TinyLife.World.Household.OnGetWeeklyBills
+  - TinyLife.World.Household.PayBills(System.Collections.Generic.Dictionary{System.String,System.Single})
   - TinyLife.World.Household.RandomConstellations
   - TinyLife.World.Household.Remove(TinyLife.Objects.PersonLike,System.Boolean)
   - TinyLife.World.Household.TotalMemberAmount
   - TinyLife.World.Household.UnopenedMail
+  - TinyLife.World.Household.UnpaidServiceFees
   - TinyLife.World.Household.Update(Microsoft.Xna.Framework.GameTime,System.TimeSpan,System.Single)
   - TinyLife.World.Household.Validate(TinyLife.World.Map,TinyLife.Utilities.AppliedMigrations)
   langs:
@@ -182,6 +185,25 @@ items:
     return:
       type: TinyLife.World.Household.WeeklyBillsDelegate
     content.vb: Public Shared Event OnGetWeeklyBills As Household.WeeklyBillsDelegate
+- uid: TinyLife.World.Household.OnBillsPaid
+  commentId: E:TinyLife.World.Household.OnBillsPaid
+  id: OnBillsPaid
+  parent: TinyLife.World.Household
+  langs:
+  - csharp
+  - vb
+  name: OnBillsPaid
+  nameWithType: Household.OnBillsPaid
+  fullName: TinyLife.World.Household.OnBillsPaid
+  type: Event
+  assemblies:
+  - TinyLife
+  namespace: TinyLife.World
+  syntax:
+    content: public static event Household.WeeklyBillsDelegate OnBillsPaid
+    return:
+      type: TinyLife.World.Household.WeeklyBillsDelegate
+    content.vb: Public Shared Event OnBillsPaid As Household.WeeklyBillsDelegate
 - uid: TinyLife.World.Household.OnGetExportedHouseholds
   commentId: E:TinyLife.World.Household.OnGetExportedHouseholds
   id: OnGetExportedHouseholds
@@ -332,6 +354,35 @@ items:
       <DataMember>
 
       Public ReadOnly AddedThroughPopulating As Boolean
+  attributes:
+  - type: System.Runtime.Serialization.DataMemberAttribute
+    ctor: System.Runtime.Serialization.DataMemberAttribute.#ctor
+    arguments: []
+- uid: TinyLife.World.Household.UnpaidServiceFees
+  commentId: F:TinyLife.World.Household.UnpaidServiceFees
+  id: UnpaidServiceFees
+  parent: TinyLife.World.Household
+  langs:
+  - csharp
+  - vb
+  name: UnpaidServiceFees
+  nameWithType: Household.UnpaidServiceFees
+  fullName: TinyLife.World.Household.UnpaidServiceFees
+  type: Field
+  assemblies:
+  - TinyLife
+  namespace: TinyLife.World
+  syntax:
+    content: >-
+      [DataMember]
+
+      public readonly Dictionary<string, float> UnpaidServiceFees
+    return:
+      type: System.Collections.Generic.Dictionary{System.String,System.Single}
+    content.vb: >-
+      <DataMember>
+
+      Public ReadOnly UnpaidServiceFees As Dictionary(Of String, Single)
   attributes:
   - type: System.Runtime.Serialization.DataMemberAttribute
     ctor: System.Runtime.Serialization.DataMemberAttribute.#ctor
@@ -979,6 +1030,30 @@ items:
       description: The amount of weekly bills, in tiny bucks
     content.vb: Public Function GetWeeklyBills() As Dictionary(Of String, Single)
   overload: TinyLife.World.Household.GetWeeklyBills*
+- uid: TinyLife.World.Household.PayBills(System.Collections.Generic.Dictionary{System.String,System.Single})
+  commentId: M:TinyLife.World.Household.PayBills(System.Collections.Generic.Dictionary{System.String,System.Single})
+  id: PayBills(System.Collections.Generic.Dictionary{System.String,System.Single})
+  parent: TinyLife.World.Household
+  langs:
+  - csharp
+  - vb
+  name: PayBills(Dictionary<string, float>)
+  nameWithType: Household.PayBills(Dictionary<string, float>)
+  fullName: TinyLife.World.Household.PayBills(System.Collections.Generic.Dictionary<string, float>)
+  type: Method
+  assemblies:
+  - TinyLife
+  namespace: TinyLife.World
+  syntax:
+    content: public void PayBills(Dictionary<string, float> bills)
+    parameters:
+    - id: bills
+      type: System.Collections.Generic.Dictionary{System.String,System.Single}
+    content.vb: Public Sub PayBills(bills As Dictionary(Of String, Single))
+  overload: TinyLife.World.Household.PayBills*
+  nameWithType.vb: Household.PayBills(Dictionary(Of String, Single))
+  fullName.vb: TinyLife.World.Household.PayBills(System.Collections.Generic.Dictionary(Of String, Single))
+  name.vb: PayBills(Dictionary(Of String, Single))
 - uid: TinyLife.World.Household.GetAgeGroups(System.Collections.Generic.IEnumerable{TinyLife.Objects.PersonLike})
   commentId: M:TinyLife.World.Household.GetAgeGroups(System.Collections.Generic.IEnumerable{TinyLife.Objects.PersonLike})
   id: GetAgeGroups(System.Collections.Generic.IEnumerable{TinyLife.Objects.PersonLike})
@@ -3035,6 +3110,87 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: System.Collections.Generic.Dictionary{System.String,System.Single}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,System.Single}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, float>
+  nameWithType: Dictionary<string, float>
+  fullName: System.Collections.Generic.Dictionary<string, float>
+  nameWithType.vb: Dictionary(Of String, Single)
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, Single)
+  name.vb: Dictionary(Of String, Single)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
 - uid: TinyLife.World.Household.Money*
   commentId: Overload:TinyLife.World.Household.Money
   href: TinyLife.World.Household.html#TinyLife_World_Household_Money
@@ -3619,87 +3775,12 @@ references:
   name: GetWeeklyBills
   nameWithType: Household.GetWeeklyBills
   fullName: TinyLife.World.Household.GetWeeklyBills
-- uid: System.Collections.Generic.Dictionary{System.String,System.Single}
-  commentId: T:System.Collections.Generic.Dictionary{System.String,System.Single}
-  parent: System.Collections.Generic
-  definition: System.Collections.Generic.Dictionary`2
-  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
-  name: Dictionary<string, float>
-  nameWithType: Dictionary<string, float>
-  fullName: System.Collections.Generic.Dictionary<string, float>
-  nameWithType.vb: Dictionary(Of String, Single)
-  fullName.vb: System.Collections.Generic.Dictionary(Of String, Single)
-  name.vb: Dictionary(Of String, Single)
-  spec.csharp:
-  - uid: System.Collections.Generic.Dictionary`2
-    name: Dictionary
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
-  - name: <
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: float
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: '>'
-  spec.vb:
-  - uid: System.Collections.Generic.Dictionary`2
-    name: Dictionary
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
-  - name: (
-  - name: Of
-  - name: " "
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: Single
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: )
-- uid: System.Collections.Generic.Dictionary`2
-  commentId: T:System.Collections.Generic.Dictionary`2
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
-  name: Dictionary<TKey, TValue>
-  nameWithType: Dictionary<TKey, TValue>
-  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
-  nameWithType.vb: Dictionary(Of TKey, TValue)
-  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
-  name.vb: Dictionary(Of TKey, TValue)
-  spec.csharp:
-  - uid: System.Collections.Generic.Dictionary`2
-    name: Dictionary
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
-  - name: <
-  - name: TKey
-  - name: ','
-  - name: " "
-  - name: TValue
-  - name: '>'
-  spec.vb:
-  - uid: System.Collections.Generic.Dictionary`2
-    name: Dictionary
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
-  - name: (
-  - name: Of
-  - name: " "
-  - name: TKey
-  - name: ','
-  - name: " "
-  - name: TValue
-  - name: )
+- uid: TinyLife.World.Household.PayBills*
+  commentId: Overload:TinyLife.World.Household.PayBills
+  href: TinyLife.World.Household.html#TinyLife_World_Household_PayBills_System_Collections_Generic_Dictionary_System_String_System_Single__
+  name: PayBills
+  nameWithType: Household.PayBills
+  fullName: TinyLife.World.Household.PayBills
 - uid: TinyLife.World.Household.GetAgeGroups*
   commentId: Overload:TinyLife.World.Household.GetAgeGroups
   href: TinyLife.World.Household.html#TinyLife_World_Household_GetAgeGroups_System_Collections_Generic_IEnumerable_TinyLife_Objects_PersonLike__

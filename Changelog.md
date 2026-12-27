@@ -1,3 +1,24 @@
+# 0.50.10
+*December 27, 2026*
+
+Additions
+- Added a Clone tool to build mode, which unifies the middle-click-copy functionality from all other build tools
+- Added a high contrast cursor toggle to the accessibility options
+
+Improvements
+- Bills for lot employees like babysitters now accumulate into weekly bills if unable to pay
+- In-game hint popup dismissal notifications can now be hidden in the Hints options tab
+- Don't play another emotion sting if one is already playing
+- The Move Lot tool now has a custom cursor to make its behavior easier to understand
+- Automatically started actions by members of the active household now only target the same objects that actions in unplayed households would, which should decrease the likelihood of household members picking up and caring for random babies
+
+Fixes
+- Fixed objects being able to electrocute someone on a lot where utilities are disabled
+- Fixed a rare exception when trying to visit an invalid household
+- Fixed short log strings causing a crash when trying to report an error
+- Fixed Tinies with missing occupied furniture being removed on load
+- Fixed notifications from the main menu displaying as ??Ui.-3?? in the notification history
+
 # 0.50.9
 *November 19, 2026*
 
